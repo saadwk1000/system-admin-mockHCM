@@ -1,0 +1,28 @@
+.formCard {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  width: 450px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+.formGroup label {
+  margin-bottom: 5px;
+  font-size: 14px;
+  color: #555;
+}
+
+.formGroup input {
+  width: 100%;
+}
+
+.submitBtn {
+  width: 100%;
+  margin-top: 10px;
+}

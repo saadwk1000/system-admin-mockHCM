@@ -1,0 +1,46 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: timeoff-db
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: timeoff_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  mock-hcm:
+    build: ./mock-hcm-service
+    container_name: mock-hcm
+    ports:
+      - "3002:3000"
+    depends_on:
+      - postgres
+
+  timeoff-service:
+    build: ./timeoff-service
+    container_name: timeoff-service
+    ports:
+      - "3001:3000"
+    environment:
+      DATABASE_URL: postgres://admin:admin@postgres:5432/timeoff_db
+      HCM_URL: http://mock-hcm:3000
+    depends_on:
+      - postgres
+      - mock-hcm
+
+  frontend:
+    build: ./frontend
+    container_name: timeoff-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - timeoff-service
+
+volumes:
+  pgdata:
